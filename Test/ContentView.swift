@@ -25,12 +25,24 @@ struct ContentView: View {
                     .offset(y: Double(index) * 15)
                     .opacity(1.0 - (Double(index) * 0.15))
                     .onTapGesture {
-                        // Move this card to the bottom
+                        moveCardToBottom(card)
                     }
             }
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 48)
+    }
+    
+    func moveCardToBottom(_ card: CardModel) {
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+            // Find the card's current position
+            if let currentIndex = sampleCards.firstIndex(where: { $0.id == card.id }) {
+                // Remove from current position
+                let removedCard = sampleCards.remove(at: currentIndex)
+                // Add to the end (which becomes bottom after reverse)
+                sampleCards.append(removedCard)
+            }
+        }
     }
 }
 
