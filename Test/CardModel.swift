@@ -12,13 +12,21 @@ struct CardModel: Identifiable {
     var name: String
     let color: Color
     
-    // Single source of truth for available colors
+    // Single source of truth for available colors & cities
     static let availableColors: [Color] = [
         .blue,
         .red,
         .green,
         .orange,
         .purple
+    ]
+    
+    static let availableCities: [String] = [
+        "Paris",
+        "Tokyo",
+        "New York",
+        "Rome",
+        "Berlin"
     ]
     
     // Custom initializer that randomly picks a color
