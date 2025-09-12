@@ -7,29 +7,26 @@
 
 import SwiftUI
 
-struct CardModel {
-    let id: Int
-    var index: String {
-        return "Card \(String(id))"
-    }
+struct CardModel: Identifiable {
+    let id = UUID()
     var name: String
 }
 
 struct ContentView: View {
-    @State private var sampleCards: [CardModel] = [CardModel(id: 1, name: "Paris"), CardModel(id: 2, name: "Tokyo"), CardModel(id: 3, name: "New York"), CardModel(id: 4, name: "Rome"), CardModel(id: 5, name: "Berlin")]
+    @State private var sampleCards: [CardModel] = [CardModel(name: "Paris"), CardModel(name: "Tokyo"), CardModel(name: "New York"), CardModel(name: "Rome"), CardModel(name: "Berlin")]
     
     var body: some View {
         ZStack {
-            ForEach(0..<sampleCards.count, id: \.self) { idx in
-                let reversedIndex = sampleCards.count - 1 - idx
-                let card = sampleCards[idx]
-                
+            ForEach(Array(sampleCards.enumerated().reversed()), id: \.element.id) { index, card in
                 CardView(cardContent: card.name)
                     .frame(maxWidth: .infinity)
                     .frame(height: 200)
-                    .scaleEffect(1.0 - (Double(reversedIndex) * 0.05))  // Card 1 is full size, Card 5 is smallest
-                    .offset(y: Double(reversedIndex) * 15)  // Card 1 has no offset, Card 5 has most
-                    .opacity(1.0 - (Double(reversedIndex) * 0.15))  // Card 1 = 1.0, Card 2 = 0.85, etc.
+                    .scaleEffect(1.0 - (Double(index) * 0.05))
+                    .offset(y: Double(index) * 15)
+                    .opacity(1.0 - (Double(index) * 0.15))
+                    .onTapGesture {
+                        // Move this card to the bottom
+                    }
             }
         }
         .padding(.horizontal, 24)
@@ -57,9 +54,6 @@ struct CardView: View {
                 .foregroundStyle(.white)
                 .padding()
             //                .border(.red)
-        }
-        .onTapGesture {
-            // Move this card to the bottom
         }
     }
 }
