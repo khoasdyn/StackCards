@@ -12,6 +12,10 @@ struct CardStackViewModel: CardStackManipulator {
     var cards: [Card]
     
     init() {
+        // Custom data if needed
+        let names: [String] = ["Paris", "Rome", "Madrid", "London", "Sydney"]
+        let colors: [Color] = [.blue, .pink, .yellow, .green, .orange]
+        
         // Create cards with unique colors
         self.cards = zip(CardModel.availableCities, CardModel.availableColors.shuffled()).map { name, color in
             CardModel(name: name, color: color)
